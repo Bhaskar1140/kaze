@@ -4,11 +4,14 @@ import { Play, Info, Volume1, VolumeOff } from "lucide-react";
 const HeroBanner = ({ anime }) => {
   const [showTrailer, setShowTrailer] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
+  const hasTrailer = anime?.trailer !== null && anime?.trailer !== undefined;
 
   useEffect(() => {
+    if(!hasTrailer) return;
+
     const timer = setTimeout(() => setShowTrailer(true), 3000);
     return () => clearTimeout(timer);
-  }, []);
+  }, [hasTrailer]);
   return (
     <div className="relative w-full h-[70vh] overflow-hidden bg-black">
       {/* Background Layer */}
@@ -20,6 +23,7 @@ const HeroBanner = ({ anime }) => {
           className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${showTrailer ? "opacity-0" : "opacity-100"}`}
         />
         {/* Trailer Video */}
+        {hasTrailer && (
         <iframe
           src={`https://www.youtube.com/embed/${anime.trailer}?autoplay=1&mute=${isMuted ? 1 : 0}&controls=0`}
           className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 pointer-events-none ${showTrailer ? "opacity-100" : "opacity-0"}`}
@@ -33,7 +37,7 @@ const HeroBanner = ({ anime }) => {
             transform:'translate(-50%, -50%) scale(1.2)'
           }}
           allow="autoplay; encrypted-media"
-        />
+        />)}
       </div>
       {/* Gradient Overlay  */}
       <div className="absolute inset-0 bg-gradient-to-t from-[#0a0e1a] via-[#0a0e1a]/40 to-transparent">
